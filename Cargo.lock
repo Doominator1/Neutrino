@@ -745,7 +745,7 @@ checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
 
 [[package]]
 name = "neutrino-camera"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "windows",
  "windows-core",
@@ -753,7 +753,7 @@ dependencies = [
 
 [[package]]
 name = "neutrino-client-android"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "jni",
  "libc",
@@ -762,7 +762,7 @@ dependencies = [
 
 [[package]]
 name = "neutrino-client-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libc",
  "neutrino-proto",
@@ -771,7 +771,7 @@ dependencies = [
 
 [[package]]
 name = "neutrino-host"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "embed-resource",
  "igd-next",
@@ -784,7 +784,7 @@ dependencies = [
 
 [[package]]
 name = "neutrino-loopback"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "neutrino-proto",
  "socket2",
@@ -792,7 +792,7 @@ dependencies = [
 
 [[package]]
 name = "neutrino-proto"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes-gcm",
  "hkdf",
@@ -803,7 +803,7 @@ dependencies = [
 
 [[package]]
 name = "neutrino-setup"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "embed-resource",
  "neutrino-host",
