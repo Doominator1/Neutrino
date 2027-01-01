@@ -1,0 +1,18 @@
+[package]
+name = "neutrino-client-android"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# The Android client's native half: the client core, hardware decode
+# straight to the screen (NDK MediaCodec), audio (AAudio) and the JNI the
+# Java app calls. Built only for Android (apps/android/build.sh).
+[lib]
+name = "neutrino_android"
+crate-type = ["cdylib"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+neutrino-client-core = { path = "../client-core" }
+jni = "0.21"
+libc = "0.2"

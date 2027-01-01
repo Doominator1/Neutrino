@@ -1,0 +1,69 @@
+; Neutrino's virtual display driver.
+
+[Version]
+Signature = "$Windows NT$"
+Class = Display
+ClassGuid = {4D36E968-E325-11CE-BFC1-08002BE10318}
+ClassVer = 2.0
+Provider = %Neutrino%
+CatalogFile = NeutrinoVDD.cat
+DriverVer = 12/26/2026,1.0.0.0
+PnpLockdown = 1
+
+[Manufacturer]
+%Neutrino% = Models,NTamd64
+
+[Models.NTamd64]
+%Device% = Display_Install, Root\NeutrinoVDD
+
+[SourceDisksNames]
+1 = %Disk%
+
+[SourceDisksFiles]
+NeutrinoVDD.dll = 1
+
+[DestinationDirs]
+Display_Files = 13
+
+[Display_Files]
+NeutrinoVDD.dll
+
+[Display_Install.NT]
+CopyFiles = Display_Files
+
+[Display_Install.NT.HW]
+AddReg = Display_Device
+
+; Only the host's service (SYSTEM) and administrators may add displays.
+[Display_Device]
+HKR,, "UpperFilters", 0x00010000, "IndirectKmd"
+HKR, "WUDF", "DeviceGroupId", 0x00000000, "NeutrinoVDD"
+HKR,, "Security",, "D:P(A;;GA;;;SY)(A;;GA;;;BA)"
+
+[Display_Install.NT.Services]
+AddService = WUDFRd, 0x000001fa, WUDFRD_Service
+
+[WUDFRD_Service]
+DisplayName = %WudfRd%
+ServiceType = 1
+StartType = 3
+ErrorControl = 1
+ServiceBinary = %12%\WUDFRd.sys
+
+[Display_Install.NT.Wdf]
+UmdfService = NeutrinoVDD, NeutrinoVDD_Umdf
+UmdfServiceOrder = NeutrinoVDD
+UmdfKernelModeClientPolicy = AllowKernelModeClients
+UmdfHostProcessSharing = ProcessSharingDisabled
+UmdfHostPriority = PriorityHigh
+
+[NeutrinoVDD_Umdf]
+UmdfLibraryVersion = 2.25.0
+ServiceBinary = %13%\NeutrinoVDD.dll
+UmdfExtensions = IddCx0102
+
+[Strings]
+Neutrino = "Neutrino"
+Device = "Neutrino Virtual Display"
+Disk = "Neutrino Virtual Display"
+WudfRd = "Windows Driver Foundation - User-mode Driver Framework Reflector"

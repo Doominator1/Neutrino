@@ -1,0 +1,13 @@
+[package]
+name = "neutrino-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+aes-gcm = { version = "0.11.1", default-features = false, features = ["aes", "alloc"] }
+hkdf = "0.12.4"
+opaque-ke = { version = "4.0.1", default-features = false, features = ["argon2", "ristretto255", "std"] }
+rand = { version = "0.8", default-features = false, features = ["getrandom"] }
+sha2 = "0.10.9"

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The handle, with the card's colour each side of it for the gaps in the track. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true"><layer-list>
+        <item><shape><size android:width="16dp" android:height="44dp" /></shape></item>
+        <item android:width="16dp" android:height="16dp" android:gravity="center"><shape>
+            <solid android:color="@color/surface_container" />
+        </shape></item>
+        <item android:width="2dp" android:height="44dp" android:gravity="center"><shape>
+            <corners android:radius="2dp" /><solid android:color="@color/primary" />
+        </shape></item>
+    </layer-list></item>
+    <item><layer-list>
+        <item><shape><size android:width="16dp" android:height="44dp" /></shape></item>
+        <item android:width="16dp" android:height="16dp" android:gravity="center"><shape>
+            <solid android:color="@color/surface_container" />
+        </shape></item>
+        <item android:width="4dp" android:height="44dp" android:gravity="center"><shape>
+            <corners android:radius="2dp" /><solid android:color="@color/primary" />
+        </shape></item>
+    </layer-list></item>
+</selector>

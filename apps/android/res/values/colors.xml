@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3's dark colour roles. From Android 12 they follow the system's palette (values-v31, color-v31). -->
+<resources>
+    <color name="primary">#A8C7FA</color>
+    <color name="on_primary">#0B305E</color>
+    <color name="secondary_container">#3E4759</color>
+    <color name="on_secondary_container">#DAE2F9</color>
+    <color name="surface">#111318</color>
+    <color name="surface_container">#1D2024</color>
+    <color name="surface_container_highest">#33353A</color>
+    <color name="on_surface">#E2E2E9</color>
+    <color name="on_surface_variant">#C4C6D0</color>
+    <color name="outline">#8E9099</color>
+    <color name="error">#FFB4AB</color>
+</resources>

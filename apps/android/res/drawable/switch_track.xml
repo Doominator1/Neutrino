@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 52×32dp. The padding and the thumb's own make the thumb travel between centres 16dp from each end. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true"><shape>
+        <size android:width="52dp" android:height="32dp" /><corners android:radius="16dp" />
+        <padding android:left="6dp" android:right="6dp" />
+        <solid android:color="@color/primary" />
+    </shape></item>
+    <item><shape>
+        <size android:width="52dp" android:height="32dp" /><corners android:radius="16dp" />
+        <padding android:left="6dp" android:right="6dp" />
+        <solid android:color="@color/surface_container_highest" />
+        <stroke android:width="2dp" android:color="@color/outline" />
+    </shape></item>
+</selector>

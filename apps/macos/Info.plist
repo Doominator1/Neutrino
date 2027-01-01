@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>Neutrino</string>
+    <key>CFBundleDisplayName</key><string>Neutrino</string>
+    <key>CFBundleIdentifier</key><string>dev.neutrino.client</string>
+    <key>CFBundleExecutable</key><string>Neutrino</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>LSUIElement</key><true/>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSLocalNetworkUsageDescription</key><string>Neutrino connects to your host on the local network.</string>
+    <key>NSMicrophoneUsageDescription</key><string>Neutrino sends your microphone to the host while "Send microphone" is on.</string>
+    <key>NSCameraUsageDescription</key><string>Neutrino sends your camera to the host while "Send camera" is on.</string>
+</dict>
+</plist>
