@@ -2,7 +2,6 @@ package dev.neutrino.client;
 
 import android.app.Activity;
 import android.content.SharedPreferences;
-import android.content.pm.ActivityInfo;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.wifi.WifiManager;
@@ -12,7 +11,6 @@ import android.os.Looper;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
-import android.view.OrientationEventListener;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.View;
@@ -75,7 +73,6 @@ public final class StreamActivity extends Activity implements Native.Listener {
     private String notice = "";
     private long noticeUntil;
     private String state = "Connecting…";
-    private OrientationEventListener turned;
     private boolean captured;
     private ClipboardSync clipboard;
     private final long[] stats = new long[14];
@@ -168,8 +165,6 @@ public final class StreamActivity extends Activity implements Native.Listener {
         setContentView(screen);
         inputView.requestFocus();
         immersive();
-        turned = new Turned();
-        turned.enable();
         // Android itself holds it only while this is on screen.
         lowLatency = getSystemService(WifiManager.class)
                 .createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "Neutrino");
@@ -206,38 +201,6 @@ public final class StreamActivity extends Activity implements Native.Listener {
         if (c == null) return;
         c.hide(WindowInsets.Type.systemBars());
         c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-    }
-
-    /**
-     * A session starts in landscape however the device is held. Once it's
-     * held that way too, Android's own auto-rotate takes over (handing over
-     * any sooner would turn the picture straight back); with auto-rotate off
-     * it stays in landscape.
-     */
-    private final class Turned extends OrientationEventListener {
-        /** Long enough for Android to have noticed the turn as well. */
-        private static final long SETTLED_MS = 1000;
-        private boolean settling;
-        private final Runnable handOver = () -> {
-            disable();
-            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_USER);
-        };
-
-        Turned() {
-            super(StreamActivity.this);
-        }
-
-        @Override
-        public void onOrientationChanged(int degrees) {
-            boolean auto = android.provider.Settings.System.getInt(getContentResolver(),
-                    android.provider.Settings.System.ACCELEROMETER_ROTATION, 0) != 0;
-            int held = (360 - degrees + 45) / 90 % 4;
-            boolean asShown = degrees != ORIENTATION_UNKNOWN && held == getDisplay().getRotation();
-            if (settling == (auto && asShown)) return;
-            settling = !settling;
-            if (settling) main.postDelayed(handOver, SETTLED_MS);
-            else main.removeCallbacks(handOver);
-        }
     }
 
     /** Where the picture goes: everything above the keys. The picture is aspect-fit in it, input takes all of it. */
@@ -394,7 +357,6 @@ public final class StreamActivity extends Activity implements Native.Listener {
     protected void onDestroy() {
         super.onDestroy();
         ended = true;
-        turned.disable();
         settings.unobserve(changed);
         lowLatency.release();
         main.removeCallbacksAndMessages(null);

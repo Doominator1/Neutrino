@@ -34,7 +34,7 @@
             android:name=".StreamActivity"
             android:exported="false"
             android:launchMode="singleTask"
-            android:screenOrientation="sensorLandscape"
+            android:screenOrientation="user"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density"
             android:windowSoftInputMode="adjustResize|stateHidden"
             android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />

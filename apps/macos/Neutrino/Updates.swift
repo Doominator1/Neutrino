@@ -47,7 +47,7 @@ final class Updates {
             DispatchQueue.main.async { [self] in
                 installing = false
                 onChange?()
-                if let problem { failed("Couldn't update. \(problem)") } else { reopen() }
+                if let problem { failed("Couldn't update. \(problem)") } else { reopen(failed) }
             }
         }.resume()
     }
@@ -88,12 +88,15 @@ final class Updates {
         return SecStaticCodeCheckValidity(its, SecCSFlags(rawValue: kSecCSCheckAllArchitectures), requirement) == errSecSuccess
     }
 
-    private func reopen() {
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/bin/sh")
-        p.arguments = ["-c", "while kill -0 \(getpid()) 2>/dev/null; do sleep 0.1; done; open \"$0\"", Bundle.main.bundlePath]
-        try? p.run()
-        NSApp.terminate(nil)
+    /// This one only quits once the new one is open.
+    private func reopen(_ failed: @escaping (String) -> Void) {
+        let new = NSWorkspace.OpenConfiguration()
+        new.createsNewApplicationInstance = true
+        NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: new) { _, error in
+            DispatchQueue.main.async {
+                if error == nil { NSApp.terminate(nil) } else { failed("Updated. Quit Neutrino and open it again.") }
+            }
+        }
     }
 
     private static func isNewer(_ a: String, than b: String) -> Bool {
